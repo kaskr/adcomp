@@ -86,6 +86,7 @@ namespace Rmath {
   }
   /* n'th order derivative of (scaled) incomplete gamma wrt. shape parameter */
   double D_incpl_gamma_shape(double x, double shape, double n, double logc){
+    if (x<=0 && shape>=0) return 0;
     if(n<.5){
       return exp(logc + Rf_lgammafn(shape)) * Rf_pgamma(x, shape, 1.0, 1, 0);
     }
