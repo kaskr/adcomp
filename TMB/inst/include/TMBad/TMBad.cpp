@@ -1920,7 +1920,9 @@ const char *global::InvOp::op_name() { return "InvOp"; }
 
 const char *global::DepOp::op_name() { return "DepOp"; }
 
-void global::ConstOp::forward(ForwardArgs<Replay> &args) {}
+void global::ConstOp::forward(ForwardArgs<Replay> &args) {
+  if (global::fuse) args.y(0).addToTape();
+}
 
 const char *global::ConstOp::op_name() { return "ConstOp"; }
 

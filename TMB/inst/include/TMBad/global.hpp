@@ -693,7 +693,6 @@ struct graph {
   graph(size_t num_nodes, const std::vector<IndexPair> &edges);
 };
 
-namespace {
 template <class CompleteOperator, bool dynamic>
 struct constructOperator {};
 template <class CompleteOperator>
@@ -735,7 +734,6 @@ struct constructOperator<CompleteOperator, true> {
     return pOp;
   }
 };
-}  // namespace
 
 /** \brief Bitwise collection of selected operator flags
     \details These flags are available for any operator in the
