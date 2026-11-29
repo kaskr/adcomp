@@ -39,6 +39,12 @@ jobs:
           r-version: ${{ matrix.r }}
           use-public-rspm: true
 
+      - name: Install system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libuv1-dev pkg-config
+
       - name: Install RTMB check dependencies
         shell: Rscript {0}
         run: |
