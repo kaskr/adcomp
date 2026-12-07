@@ -2827,6 +2827,7 @@ struct global {
   /** \brief Stop ad calculations from being piped to this glob. */
   void ad_stop();
   void Independent(std::vector<ad_plain> &x);
+  ~global();
   /** \brief Contiguous set of variables on the *current* tape
 
       This class can represent vectors (or matrices) in a compact way

@@ -2211,6 +2211,12 @@ void global::Independent(std::vector<ad_plain> &x) {
   }
 }
 
+global::~global() {
+  if (this == global_ptr[TMBAD_THREAD_NUM]) {
+    this->ad_stop();
+  }
+}
+
 global::ad_segment::ad_segment() : n(0), c(0) {}
 
 global::ad_segment::ad_segment(ad_plain x, size_t n) : x(x), n(n), c(1) {}
