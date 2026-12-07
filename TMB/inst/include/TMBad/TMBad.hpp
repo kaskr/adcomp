@@ -14,8 +14,6 @@ struct Decomp2;
 template <class ADFun>
 struct Decomp3;
 
-namespace {
-
 template <class I>
 std::vector<I> cumsum0(const std::vector<bool> &x) {
   std::vector<I> y(x.size(), 0);
@@ -24,7 +22,6 @@ std::vector<I> cumsum0(const std::vector<bool> &x) {
   }
   return y;
 }
-}  // namespace
 
 /** \brief Interoperability with other vector classes
 
