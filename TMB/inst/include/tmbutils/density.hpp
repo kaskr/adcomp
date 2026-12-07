@@ -901,7 +901,7 @@ public:
   vectortype variance() {
     int n = Q.rows();
     vectortype ans(n);
-    matrixtype C = invertSparseMatrix(Q);
+    matrixtype C = tmbutils::invertSparseMatrix(Q);
     for(int i=0; i<n; i++) ans[i] = C(i,i);
     return ans;
   }
