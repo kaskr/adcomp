@@ -1,4 +1,27 @@
 ------------------------------------------------------------------------
+TMB 1.9.26 (2026-12-08)
+------------------------------------------------------------------------
+
+o Fix broken precompile().
+
+o TMBad now cleans up the AD context stack when exception is thrown.
+
+o Fix spHess() segfault for saved/re-loaded model objects.
+
+o Fix rcompois() overflows causing wrong samples.
+
+o Fix performance bug in sparse matrix exponential.
+
+o pbeta: Fix wrong derivatives for integer combinations of shape
+  parameters (See https://github.com/kaskr/RTMB/issues/93).
+
+o Conway-Maxwell-Binomial calc_logitp(): Improve accuracy (#420)
+
+o Many sequential reduction bug fixes (see GH history).
+
+o Fix zero-parameter crashes for OpenMP parallel models.
+
+------------------------------------------------------------------------
 TMB 1.9.25 (2026-08-22)
 ------------------------------------------------------------------------
 
