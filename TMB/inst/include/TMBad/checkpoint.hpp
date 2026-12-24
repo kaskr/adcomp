@@ -68,6 +68,24 @@ struct retaping_derivative_table : standard_derivative_table<ADFun, packed_> {
         test(test) {}
 };
 
+/** \brief Extend a derivative table with cached input/output
+    sizes. This is necessary for the `retaping_derivative_table`
+    because it might get resized to order zero at any time. */
+template <class derivative_table>
+struct IOtable : derivative_table {
+  using derivative_table::derivative_table;
+  Index input_size(int order) {
+    while (itab.size() <= order) itab.push_back((*this)[itab.size()].Domain());
+    return itab[order];
+  }
+  Index output_size(int order) {
+    while (otab.size() <= order) otab.push_back((*this)[otab.size()].Range());
+    return otab[order];
+  }
+  std::vector<Index> itab;
+  std::vector<Index> otab;
+};
+
 /** \brief Manage shared operator data across multiple threads.
     \details An operator that shares a resource using the normal
     `std::shared_ptr` can be made thread safe by simply replacing
@@ -171,8 +189,9 @@ struct omp_shared_ptr {
     \note The fixed graph case can in principle allow for sparsity,
     but this is not yet implemented.
 */
-template <class DerivativeTable>
+template <class DerivativeTable_>
 struct AtomOp : global::DynamicOperator<-1, -1> {
+  typedef IOtable<DerivativeTable_> DerivativeTable;
   static const bool have_input_size_output_size = true;
   static const bool add_forward_replay_copy = true;
 
@@ -199,8 +218,8 @@ struct AtomOp : global::DynamicOperator<-1, -1> {
   AtomOp(const T1 &F, const T2 &x, const T3 &t)
       : dtab(std::make_shared<DerivativeTable>(F, x, t)), order(0) {}
 
-  Index input_size() const { return (*dtab)[order].Domain(); }
-  Index output_size() const { return (*dtab)[order].Range(); }
+  Index input_size() const { return (*dtab).input_size(order); }
+  Index output_size() const { return (*dtab).output_size(order); }
 
   void forward(ForwardArgs<Scalar> &args) {
     (*dtab).retape(args);
